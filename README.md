@@ -94,7 +94,7 @@ Requires **Python 3.11+**.
 ### Linux / macOS
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/ManiGayathri-Shiji/http-security-auditor
 cd http-security-auditor
 python3 -m venv .venv
 source .venv/bin/activate
@@ -104,7 +104,7 @@ pip install -r requirements.txt
 ### Windows (PowerShell)
 
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/ManiGayathri-Shiji/http-security-auditor
 cd http-security-auditor
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
