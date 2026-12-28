@@ -1,0 +1,579 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "HTTP Security Header & TLS Configuration Auditor",
+    "version": "1.0.0"
+  },
+  "disclaimer": "Passive configuration assessment only. Perform audits only on systems you own or have explicit written authorization to test. A high score is not a guarantee of overall application security.",
+  "scan_metadata": {
+    "target_input": "http://127.0.0.1:57489/",
+    "normalized_url": "http://127.0.0.1:57489/",
+    "final_url": "http://127.0.0.1:57489/app",
+    "scan_timestamp": "2026-12-28T02:04:21+00:00",
+    "duration_seconds": 0.015,
+    "resolved_ips": [
+      "127.0.0.1"
+    ],
+    "allow_private_enabled": true,
+    "warnings": [
+      "SSRF private/loopback IP restrictions were disabled via --allow-private (authorized local testing mode)."
+    ],
+    "error": null
+  },
+  "http_status": {
+    "https_enabled": false,
+    "status_code": 200,
+    "reason": "OK",
+    "content_type": "text/html; charset=utf-8",
+    "server_header": "BaseHTTP/0.6 Python/3.11.9, DemoWeb/1.0"
+  },
+  "score": {
+    "score": 51,
+    "max_score": 100,
+    "rating": "Needs Improvement",
+    "category_penalties": {
+      "TLS & HTTPS Enforcement": 15,
+      "HTTP Security Headers": 14,
+      "Cookie Security": 20,
+      "Redirects & Transport": 0
+    },
+    "category_caps": {
+      "TLS & HTTPS Enforcement": 35,
+      "HTTP Security Headers": 35,
+      "Cookie Security": 20,
+      "Redirects & Transport": 10
+    },
+    "total_raw_deduction": 58,
+    "total_applied_deduction": 49,
+    "deductions": [
+      {
+        "finding_id": "CK-SEC-001",
+        "title": "Cookie 'sessionid' Missing Secure Attribute",
+        "severity": "High",
+        "category": "Cookie Security",
+        "raw_points": 15,
+        "applied_points": 15,
+        "reason": "-15 pts (High)",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "RED-008",
+        "title": "HTTPS Not Enforced on HTTP Endpoint",
+        "severity": "High",
+        "category": "TLS & HTTPS Enforcement",
+        "raw_points": 15,
+        "applied_points": 15,
+        "reason": "-15 pts (High)",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "CK-SEC-001",
+        "title": "Cookie 'prefs' Missing Secure Attribute",
+        "severity": "Medium",
+        "category": "Cookie Security",
+        "raw_points": 8,
+        "applied_points": 5,
+        "reason": "-8 raw pts capped to -5 pts (category 'Cookie Security' cap=20).",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "HDR-CSP-006",
+        "title": "CSP Allows 'unsafe-inline' Scripts Without Nonce or Hash",
+        "severity": "Medium",
+        "category": "HTTP Security Headers",
+        "raw_points": 8,
+        "applied_points": 8,
+        "reason": "-8 pts (Medium)",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "CK-HTTP-001",
+        "title": "Cookie 'prefs' Missing HttpOnly Attribute",
+        "severity": "Low",
+        "category": "Cookie Security",
+        "raw_points": 3,
+        "applied_points": 0,
+        "reason": "-3 raw pts capped to -0 pts (category 'Cookie Security' cap=20).",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "CK-SS-001",
+        "title": "Cookie 'prefs' Missing SameSite Attribute",
+        "severity": "Low",
+        "category": "Cookie Security",
+        "raw_points": 3,
+        "applied_points": 0,
+        "reason": "-3 raw pts capped to -0 pts (category 'Cookie Security' cap=20).",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "HDR-CSP-009",
+        "title": "CSP Missing object-src Directive",
+        "severity": "Low",
+        "category": "HTTP Security Headers",
+        "raw_points": 3,
+        "applied_points": 3,
+        "reason": "-3 pts (Low)",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "HDR-PERM-001",
+        "title": "Missing Permissions-Policy Header",
+        "severity": "Low",
+        "category": "HTTP Security Headers",
+        "raw_points": 3,
+        "applied_points": 3,
+        "reason": "-3 pts (Low)",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "CK-SCP-001",
+        "title": "Cookie 'prefs' Uses Broad Domain Scope",
+        "severity": "Informational",
+        "category": "Cookie Security",
+        "raw_points": 0,
+        "applied_points": 0,
+        "reason": "Informational findings do not deduct points.",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "CK-SCP-002",
+        "title": "Sensitive Cookie 'sessionid' Scoped to Root Path '/'",
+        "severity": "Informational",
+        "category": "Cookie Security",
+        "raw_points": 0,
+        "applied_points": 0,
+        "reason": "Informational findings do not deduct points.",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "HDR-COEP-001",
+        "title": "Cross-Origin-Embedder-Policy (COEP) Not Set",
+        "severity": "Informational",
+        "category": "HTTP Security Headers",
+        "raw_points": 0,
+        "applied_points": 0,
+        "reason": "Informational findings do not deduct points.",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "HDR-COOP-001",
+        "title": "Cross-Origin-Opener-Policy (COOP) Not Set",
+        "severity": "Informational",
+        "category": "HTTP Security Headers",
+        "raw_points": 0,
+        "applied_points": 0,
+        "reason": "Informational findings do not deduct points.",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "HDR-CORP-001",
+        "title": "Cross-Origin-Resource-Policy (CORP) Not Set",
+        "severity": "Informational",
+        "category": "HTTP Security Headers",
+        "raw_points": 0,
+        "applied_points": 0,
+        "reason": "Informational findings do not deduct points.",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "HDR-CSP-010",
+        "title": "CSP Missing base-uri Directive",
+        "severity": "Informational",
+        "category": "HTTP Security Headers",
+        "raw_points": 0,
+        "applied_points": 0,
+        "reason": "Informational findings do not deduct points.",
+        "deduplicated": false
+      },
+      {
+        "finding_id": "HDR-CSP-011",
+        "title": "CSP Missing frame-ancestors Directive",
+        "severity": "Informational",
+        "category": "HTTP Security Headers",
+        "raw_points": 0,
+        "applied_points": 0,
+        "reason": "Informational findings do not deduct points.",
+        "deduplicated": false
+      }
+    ],
+    "methodology": "Starts at 100 points. Deductions per severity: Critical=25, High=15, Medium=8, Low=3, Informational=0. Related findings sharing a dedup_key are counted only once at the highest severity. Category penalty caps: TLS & HTTPS Enforcement=35, HTTP Security Headers=35, Cookie Security=20, Redirects & Transport=10.",
+    "limitations_note": "This score reflects passive HTTP header, cookie, redirect, and TLS certificate configuration checks only. It does not guarantee that the website is secure."
+  },
+  "severity_summary": {
+    "Critical": 0,
+    "High": 2,
+    "Medium": 2,
+    "Low": 4,
+    "Informational": 7
+  },
+  "redirect_analysis": {
+    "initial_url": "http://127.0.0.1:57489/",
+    "final_url": "http://127.0.0.1:57489/app",
+    "redirect_count": 1,
+    "hops": [
+      {
+        "step": 1,
+        "url": "http://127.0.0.1:57489/",
+        "status_code": 301,
+        "location": "/app",
+        "resolved_ip": "127.0.0.1",
+        "blocked": false,
+        "block_reason": null
+      },
+      {
+        "step": 2,
+        "url": "http://127.0.0.1:57489/app",
+        "status_code": 200,
+        "location": null,
+        "resolved_ip": "127.0.0.1",
+        "blocked": false,
+        "block_reason": null
+      }
+    ],
+    "loop_detected": false,
+    "blocked_redirect": false,
+    "block_reason": null,
+    "downgrade_detected": false,
+    "max_redirects_exceeded": false,
+    "http_to_https_checked": true,
+    "http_to_https_enforced": false,
+    "http_to_https_status": "Not enforced (remained on plaintext HTTP)"
+  },
+  "headers": [
+    {
+      "name": "Strict-Transport-Security",
+      "present": false,
+      "value": null,
+      "status": "Not Applicable",
+      "severity": "Informational",
+      "summary": "Not applicable over plaintext HTTP (browsers ignore HSTS on HTTP).",
+      "implication": "HSTS is only honored by browsers when delivered over a trusted HTTPS connection. Migrate the endpoint to HTTPS before deploying HSTS.",
+      "remediation": "Enable HTTPS first, then send 'Strict-Transport-Security: max-age=31536000; includeSubDomains'."
+    },
+    {
+      "name": "Content-Security-Policy",
+      "present": true,
+      "value": "default-src 'self'; script-src 'self' 'unsafe-inline'",
+      "status": "Weak",
+      "severity": "Medium",
+      "summary": "Present with weaknesses: CSP Allows 'unsafe-inline' Scripts Without Nonce or Hash.",
+      "implication": "Permitting arbitrary inline scripts significantly weakens CSP's ability to stop Cross-Site Scripting (XSS) attacks.",
+      "remediation": "Remove 'unsafe-inline' and move inline scripts to external files or protect them with cryptographic nonces/hashes."
+    },
+    {
+      "name": "X-Frame-Options",
+      "present": true,
+      "value": "SAMEORIGIN",
+      "status": "Pass",
+      "severity": null,
+      "summary": "Properly configured (SAMEORIGIN).",
+      "implication": null,
+      "remediation": null
+    },
+    {
+      "name": "X-Content-Type-Options",
+      "present": true,
+      "value": "nosniff",
+      "status": "Pass",
+      "severity": null,
+      "summary": "Properly configured (nosniff).",
+      "implication": null,
+      "remediation": null
+    },
+    {
+      "name": "Referrer-Policy",
+      "present": true,
+      "value": "strict-origin-when-cross-origin",
+      "status": "Pass",
+      "severity": null,
+      "summary": "Properly configured (effective policy: strict-origin-when-cross-origin).",
+      "implication": null,
+      "remediation": null
+    },
+    {
+      "name": "Permissions-Policy",
+      "present": false,
+      "value": null,
+      "status": "Missing",
+      "severity": "Low",
+      "summary": "Missing; sensitive browser features are not explicitly restricted.",
+      "implication": "Without Permissions-Policy, embedded third-party frames may request sensitive browser APIs (camera, microphone, geolocation, payment) unless otherwise restricted.",
+      "remediation": "Add a minimal Permissions-Policy disabling unused APIs, e.g. 'Permissions-Policy: camera=(), microphone=(), geolocation=()'."
+    },
+    {
+      "name": "Cross-Origin-Opener-Policy",
+      "present": false,
+      "value": null,
+      "status": "Informational",
+      "severity": "Informational",
+      "summary": "Not set (optional hardening; verify OAuth/popup flows before enabling).",
+      "implication": "Without COOP, cross-origin windows opened by this site may share a browsing context group. Note that enabling 'same-origin' can break OAuth popups and cross-window integrations.",
+      "remediation": "Where compatible with application flows, set 'Cross-Origin-Opener-Policy: same-origin' or 'same-origin-allow-popups'."
+    },
+    {
+      "name": "Cross-Origin-Resource-Policy",
+      "present": false,
+      "value": null,
+      "status": "Informational",
+      "severity": "Informational",
+      "summary": "Not set (optional defense-in-depth against cross-origin reads).",
+      "implication": "Without CORP, resources rely on CORS and browser heuristics to limit cross-origin embedding. Public CDNs and embeddable assets intentionally allow cross-origin loads.",
+      "remediation": "For private resources, consider 'Cross-Origin-Resource-Policy: same-origin' or 'same-site'."
+    },
+    {
+      "name": "Cross-Origin-Embedder-Policy",
+      "present": false,
+      "value": null,
+      "status": "Informational",
+      "severity": "Informational",
+      "summary": "Not set (optional; only required for cross-origin isolation such as SharedArrayBuffer).",
+      "implication": "COEP blocks third-party embeds/resources that lack explicit CORP/CORS headers. Leaving it unset is normal unless cross-origin isolation is needed.",
+      "remediation": "If cross-origin isolation is required, test and deploy 'Cross-Origin-Embedder-Policy: require-corp' or 'credentialless' alongside COOP."
+    }
+  ],
+  "cookies": [
+    {
+      "name": "sessionid",
+      "value": "[REDACTED]",
+      "secure": false,
+      "http_only": true,
+      "same_site": "Lax",
+      "domain": null,
+      "path": "/",
+      "expires": null,
+      "max_age": null,
+      "partitioned": false,
+      "is_sensitive_name": true,
+      "status": "Weak",
+      "issues": [
+        "Missing Secure flag"
+      ]
+    },
+    {
+      "name": "prefs",
+      "value": "[REDACTED]",
+      "secure": false,
+      "http_only": false,
+      "same_site": null,
+      "domain": ".local.test",
+      "path": "/",
+      "expires": null,
+      "max_age": 86400,
+      "partitioned": false,
+      "is_sensitive_name": false,
+      "status": "Weak",
+      "issues": [
+        "Missing Secure flag",
+        "Missing HttpOnly flag",
+        "Missing SameSite attribute",
+        "Broad Domain scope '.local.test' (shared with subdomains)"
+      ]
+    }
+  ],
+  "tls": {
+    "applicable": false,
+    "hostname": "127.0.0.1",
+    "port": 57489,
+    "resolved_ip": null,
+    "connected": false,
+    "certificate_valid": null,
+    "hostname_verified": null,
+    "protocol_version": null,
+    "negotiated_cipher": null,
+    "subject": {},
+    "issuer": {},
+    "serial_number": null,
+    "not_before": null,
+    "not_after": null,
+    "validity_period_days": null,
+    "days_remaining": null,
+    "san_dns": [],
+    "san_ip": [],
+    "error": null,
+    "verification_error_code": null,
+    "assessment_note": "Not applicable because target did not resolve to HTTPS."
+  },
+  "findings": [
+    {
+      "finding_id": "RED-008",
+      "title": "HTTPS Not Enforced on HTTP Endpoint",
+      "severity": "High",
+      "component": "HTTP-to-HTTPS Redirect",
+      "observed": "Final URL remained plaintext HTTP: http://127.0.0.1:57489/app",
+      "implication": "Traffic served over unencrypted HTTP can be intercepted, modified, or downgraded by network attackers, exposing credentials, cookies, and sensitive content.",
+      "remediation": "Serve the site exclusively over HTTPS with a valid TLS certificate and configure port 80 to respond with a 301/308 redirect to HTTPS.",
+      "category": "TLS & HTTPS Enforcement",
+      "dedup_key": "https_enforcement",
+      "context": null
+    },
+    {
+      "finding_id": "HDR-CSP-006",
+      "title": "CSP Allows 'unsafe-inline' Scripts Without Nonce or Hash",
+      "severity": "Medium",
+      "component": "Content-Security-Policy",
+      "observed": "script-src 'self' 'unsafe-inline'",
+      "implication": "Permitting arbitrary inline scripts significantly weakens CSP's ability to stop Cross-Site Scripting (XSS) attacks.",
+      "remediation": "Remove 'unsafe-inline' and move inline scripts to external files or protect them with cryptographic nonces/hashes.",
+      "category": "HTTP Security Headers",
+      "dedup_key": "csp_unsafe_inline",
+      "context": null
+    },
+    {
+      "finding_id": "HDR-CSP-009",
+      "title": "CSP Missing object-src Directive",
+      "severity": "Low",
+      "component": "Content-Security-Policy",
+      "observed": "No object-src or default-src fallback",
+      "implication": "Without object-src 'none', legacy plugin/object elements are not explicitly restricted.",
+      "remediation": "Add \"object-src 'none'\" to the CSP policy.",
+      "category": "HTTP Security Headers",
+      "dedup_key": "csp_object_src",
+      "context": null
+    },
+    {
+      "finding_id": "HDR-CSP-010",
+      "title": "CSP Missing base-uri Directive",
+      "severity": "Informational",
+      "component": "Content-Security-Policy",
+      "observed": "base-uri directive absent",
+      "implication": "Without base-uri restriction, HTML injection may allow a <base> tag to hijack relative script/link URLs.",
+      "remediation": "Add \"base-uri 'self'\" or \"base-uri 'none'\" to CSP.",
+      "category": "HTTP Security Headers",
+      "dedup_key": null,
+      "context": null
+    },
+    {
+      "finding_id": "HDR-CSP-011",
+      "title": "CSP Missing frame-ancestors Directive",
+      "severity": "Informational",
+      "component": "Content-Security-Policy",
+      "observed": "frame-ancestors directive absent",
+      "implication": "frame-ancestors is the modern replacement for X-Frame-Options to defend against clickjacking attacks.",
+      "remediation": "Add \"frame-ancestors 'none'\" or \"frame-ancestors 'self'\".",
+      "category": "HTTP Security Headers",
+      "dedup_key": null,
+      "context": null
+    },
+    {
+      "finding_id": "HDR-PERM-001",
+      "title": "Missing Permissions-Policy Header",
+      "severity": "Low",
+      "component": "Permissions-Policy",
+      "observed": "Header not present",
+      "implication": "Without Permissions-Policy, embedded third-party frames may request sensitive browser APIs (camera, microphone, geolocation, payment) unless otherwise restricted.",
+      "remediation": "Add a minimal Permissions-Policy disabling unused APIs, e.g. 'Permissions-Policy: camera=(), microphone=(), geolocation=()'.",
+      "category": "HTTP Security Headers",
+      "dedup_key": "permissions_policy",
+      "context": null
+    },
+    {
+      "finding_id": "HDR-COOP-001",
+      "title": "Cross-Origin-Opener-Policy (COOP) Not Set",
+      "severity": "Informational",
+      "component": "Cross-Origin-Opener-Policy",
+      "observed": "Header not present",
+      "implication": "COOP isolates top-level browsing contexts against cross-window side-channel attacks (e.g. Spectre). It is recommended for high-security HTML apps, though not mandatory for all sites.",
+      "remediation": "Consider 'Cross-Origin-Opener-Policy: same-origin' or 'same-origin-allow-popups' after testing popup/OAuth workflows.",
+      "category": "HTTP Security Headers",
+      "dedup_key": null,
+      "context": null
+    },
+    {
+      "finding_id": "HDR-CORP-001",
+      "title": "Cross-Origin-Resource-Policy (CORP) Not Set",
+      "severity": "Informational",
+      "component": "Cross-Origin-Resource-Policy",
+      "observed": "Header not present",
+      "implication": "CORP helps mitigate speculative side-channel leaks by preventing other origins from loading resources as subresources.",
+      "remediation": "Apply 'same-origin' or 'same-site' on sensitive endpoints; use 'cross-origin' only on resources meant for public embedding.",
+      "category": "HTTP Security Headers",
+      "dedup_key": null,
+      "context": null
+    },
+    {
+      "finding_id": "HDR-COEP-001",
+      "title": "Cross-Origin-Embedder-Policy (COEP) Not Set",
+      "severity": "Informational",
+      "component": "Cross-Origin-Embedder-Policy",
+      "observed": "Header not present",
+      "implication": "Missing COEP prevents full cross-origin isolation; however, enabling it without verifying third-party resources breaks embeds.",
+      "remediation": "Deploy COEP ('require-corp' or 'credentialless') only after confirming all external resources opt in with CORS or CORP.",
+      "category": "HTTP Security Headers",
+      "dedup_key": null,
+      "context": null
+    },
+    {
+      "finding_id": "CK-SEC-001",
+      "title": "Cookie 'sessionid' Missing Secure Attribute",
+      "severity": "High",
+      "component": "Cookie: sessionid",
+      "observed": "value=[REDACTED]; Secure=False (HTTPS=False)",
+      "implication": "Without the Secure flag, browsers may transmit this cookie over unencrypted HTTP connections, enabling session hijacking or credential exposure via network interception.",
+      "remediation": "Add the 'Secure' attribute and serve the site over HTTPS.",
+      "category": "Cookie Security",
+      "dedup_key": "cookie_secure_sensitive",
+      "context": null
+    },
+    {
+      "finding_id": "CK-SCP-002",
+      "title": "Sensitive Cookie 'sessionid' Scoped to Root Path '/'",
+      "severity": "Informational",
+      "component": "Cookie: sessionid",
+      "observed": "Path=/",
+      "implication": "Root-path scoping sends the cookie to every endpoint on the host. This is often normal for site-wide sessions, though narrower paths reduce exposure when multiple apps share a domain.",
+      "remediation": "Restrict Path to the specific application prefix if feasible.",
+      "category": "Cookie Security",
+      "dedup_key": null,
+      "context": null
+    },
+    {
+      "finding_id": "CK-SEC-001",
+      "title": "Cookie 'prefs' Missing Secure Attribute",
+      "severity": "Medium",
+      "component": "Cookie: prefs",
+      "observed": "value=[REDACTED]; Secure=False (HTTPS=False)",
+      "implication": "Without the Secure flag, browsers may transmit this cookie over unencrypted HTTP connections, enabling session hijacking or credential exposure via network interception.",
+      "remediation": "Add the 'Secure' attribute and serve the site over HTTPS.",
+      "category": "Cookie Security",
+      "dedup_key": "cookie_secure_general",
+      "context": null
+    },
+    {
+      "finding_id": "CK-HTTP-001",
+      "title": "Cookie 'prefs' Missing HttpOnly Attribute",
+      "severity": "Low",
+      "component": "Cookie: prefs",
+      "observed": "value=[REDACTED]; HttpOnly=False",
+      "implication": "Without HttpOnly, client-side JavaScript can read this cookie via document.cookie, increasing session-theft impact if an XSS vulnerability occurs.",
+      "remediation": "Add the 'HttpOnly' attribute unless client-side scripts legitimately need to read this cookie.",
+      "category": "Cookie Security",
+      "dedup_key": "cookie_httponly_general",
+      "context": null
+    },
+    {
+      "finding_id": "CK-SS-001",
+      "title": "Cookie 'prefs' Missing SameSite Attribute",
+      "severity": "Low",
+      "component": "Cookie: prefs",
+      "observed": "value=[REDACTED]; SameSite=(unset)",
+      "implication": "Modern browsers default unset SameSite cookies to 'Lax', which mitigates many CSRF vectors. However, older browsers default to unrestricted cross-site transmission.",
+      "remediation": "Explicitly set 'SameSite=Lax' or 'SameSite=Strict'.",
+      "category": "Cookie Security",
+      "dedup_key": "cookie_samesite_general",
+      "context": null
+    },
+    {
+      "finding_id": "CK-SCP-001",
+      "title": "Cookie 'prefs' Uses Broad Domain Scope",
+      "severity": "Informational",
+      "component": "Cookie: prefs",
+      "observed": "Domain=.local.test",
+      "implication": "Explicitly setting Domain shares this cookie across subdomains, allowing a compromised sibling subdomain to read or overwrite it.",
+      "remediation": "Omit the Domain attribute to create a host-only cookie unless cross-subdomain sharing is required.",
+      "category": "Cookie Security",
+      "dedup_key": "cookie_domain_scope",
+      "context": null
+    }
+  ]
+}

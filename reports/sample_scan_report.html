@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:;">
+  <title>Security Audit Report — http://127.0.0.1:57489/</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #1e293b;
+      --code-bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 28px 32px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.6rem; letter-spacing: -0.02em; }
+    header .subtitle { color: #cbd5e1; font-size: 0.95rem; word-break: break-all; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .exec-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .gauge-wrap { text-align: center; }
+    .gauge-label { font-weight: 700; font-size: 1.05rem; margin-top: 6px; color: #ea580c; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 105px 1fr 32px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-count { font-weight: 600; text-align: right; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .meta-item {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9rem;
+      word-break: break-word;
+    }
+    .meta-item .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; font-weight: 600; color: #334155; }
+    .kv-table th { width: 240px; }
+    .wrap-cell { max-width: 340px; word-break: break-word; }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+    }
+    .badge {
+      display: inline-block;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .pill-muted { background: #e2e8f0; color: #334155; }
+    .sev-group { margin-bottom: 16px; }
+    .sev-group h3 { margin: 14px 0 8px; font-size: 1rem; }
+    .finding-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+    .finding-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+    .finding-card summary::-webkit-details-marker { display: none; }
+    .finding-id { font-family: monospace; color: var(--muted); font-size: 0.84rem; }
+    .finding-title { font-weight: 600; flex: 1; min-width: 200px; }
+    .finding-comp { color: var(--muted); font-size: 0.82rem; }
+    .finding-body { padding: 0 14px 14px; border-top: 1px solid var(--border); font-size: 0.89rem; }
+    .finding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    .remediation {
+      background: #f0fdf4;
+      border-left: 3px solid #16a34a;
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+    .callout-warn {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .callout-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.83rem; }
+    .text-bad { color: #dc2626; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 24px; }
+    @media (max-width: 820px) {
+      .exec-grid { grid-template-columns: 1fr; }
+      .finding-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>HTTP Security Header &amp; TLS Configuration Auditor</h1>
+      <div class="subtitle">Target: http://127.0.0.1:57489/ &bull; Scanned: 2026-12-28T02:04:21+00:00 &bull; v1.0.0</div>
+    </header>
+
+    <div class="callout-warn"><strong>Warnings:</strong><ul><li>SSRF private/loopback IP restrictions were disabled via --allow-private (authorized local testing mode).</li></ul></div>
+    
+
+    <section class="card">
+      <h2>Executive Summary</h2>
+      <div class="exec-grid">
+        <div class="gauge-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140" aria-label="Security score gauge">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#e2e8f0" stroke-width="12"></circle>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#ea580c" stroke-width="12"
+              stroke-linecap="round"
+              stroke-dasharray="339.29"
+              stroke-dashoffset="166.25"
+              transform="rotate(-90 70 70)"></circle>
+            <text x="70" y="68" text-anchor="middle" font-size="30" font-weight="700" fill="#0f172a">51</text>
+            <text x="70" y="88" text-anchor="middle" font-size="12" fill="#64748b">of 100</text>
+          </svg>
+          <div class="gauge-label">Needs Improvement</div>
+        </div>
+        <div>
+          <h3 style="margin-top:0;font-size:0.95rem;">Findings by Severity</h3>
+          
+            <div class="bar-row">
+              <span class="bar-label">Critical</span>
+              <div class="bar-track"><div class="bar-fill" style="width:0.0%;background:#9333ea"></div></div>
+              <span class="bar-count">0</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">High</span>
+              <div class="bar-track"><div class="bar-fill" style="width:13.3%;background:#dc2626"></div></div>
+              <span class="bar-count">2</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Medium</span>
+              <div class="bar-track"><div class="bar-fill" style="width:13.3%;background:#d97706"></div></div>
+              <span class="bar-count">2</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Low</span>
+              <div class="bar-track"><div class="bar-fill" style="width:26.7%;background:#2563eb"></div></div>
+              <span class="bar-count">4</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Informational</span>
+              <div class="bar-track"><div class="bar-fill" style="width:46.7%;background:#0284c7"></div></div>
+              <span class="bar-count">7</span>
+            </div>
+        </div>
+        <div class="table-wrap">
+          <h3 style="margin-top:0;font-size:0.95rem;">Category Penalties</h3>
+          <table>
+            <thead><tr><th>Category</th><th>Penalty</th><th>Cap</th></tr></thead>
+            <tbody><tr><td>TLS &amp; HTTPS Enforcement</td><td>-15</td><td>35</td></tr><tr><td>HTTP Security Headers</td><td>-14</td><td>35</td></tr><tr><td>Cookie Security</td><td>-20</td><td>20</td></tr><tr><td>Redirects &amp; Transport</td><td>-0</td><td>10</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:14px;"><strong>Disclaimer:</strong> This score reflects passive HTTP header, cookie, redirect, and TLS certificate configuration checks only. It does not guarantee that the website is secure.</p>
+    </section>
+
+    <section class="card">
+      <h2>Scan Metadata</h2>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="label">Normalized URL</span><span>http://127.0.0.1:57489/</span></div>
+        <div class="meta-item"><span class="label">Final URL</span><span>http://127.0.0.1:57489/app</span></div>
+        <div class="meta-item"><span class="label">HTTP Status</span><span>200 OK</span></div>
+        <div class="meta-item"><span class="label">HTTPS Enabled</span><span>No (Plaintext HTTP)</span></div>
+        <div class="meta-item"><span class="label">Content-Type</span><span>text/html; charset=utf-8</span></div>
+        <div class="meta-item"><span class="label">Resolved IP(s)</span><span>127.0.0.1</span></div>
+        <div class="meta-item"><span class="label">Duration</span><span>0.02s</span></div>
+        <div class="meta-item"><span class="label">Timestamp (UTC)</span><span>2026-12-28T02:04:21+00:00</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>HTTP Security Header Assessment</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Header</th><th>Status</th><th>Severity</th><th>Observed Value</th><th>Evaluation</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Strict-Transport-Security</strong></td>
+              <td><span class="badge" style="background:#475569">Not Applicable</span></td>
+              <td><span class="badge" style="background:#0284c7">Informational</span></td>
+              <td class="wrap-cell"><span class="muted">Not present</span></td>
+              <td>Not applicable over plaintext HTTP (browsers ignore HSTS on HTTP).</td>
+            </tr>
+            <tr>
+              <td><strong>Content-Security-Policy</strong></td>
+              <td><span class="badge" style="background:#b45309">Weak</span></td>
+              <td><span class="badge" style="background:#d97706">Medium</span></td>
+              <td class="wrap-cell"><code>default-src &#x27;self&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;</code></td>
+              <td>Present with weaknesses: CSP Allows &#x27;unsafe-inline&#x27; Scripts Without Nonce or Hash.</td>
+            </tr>
+            <tr>
+              <td><strong>X-Frame-Options</strong></td>
+              <td><span class="badge" style="background:#15803d">Pass</span></td>
+              <td><span class="muted">—</span></td>
+              <td class="wrap-cell"><code>SAMEORIGIN</code></td>
+              <td>Properly configured (SAMEORIGIN).</td>
+            </tr>
+            <tr>
+              <td><strong>X-Content-Type-Options</strong></td>
+              <td><span class="badge" style="background:#15803d">Pass</span></td>
+              <td><span class="muted">—</span></td>
+              <td class="wrap-cell"><code>nosniff</code></td>
+              <td>Properly configured (nosniff).</td>
+            </tr>
+            <tr>
+              <td><strong>Referrer-Policy</strong></td>
+              <td><span class="badge" style="background:#15803d">Pass</span></td>
+              <td><span class="muted">—</span></td>
+              <td class="wrap-cell"><code>strict-origin-when-cross-origin</code></td>
+              <td>Properly configured (effective policy: strict-origin-when-cross-origin).</td>
+            </tr>
+            <tr>
+              <td><strong>Permissions-Policy</strong></td>
+              <td><span class="badge" style="background:#b91c1c">Missing</span></td>
+              <td><span class="badge" style="background:#2563eb">Low</span></td>
+              <td class="wrap-cell"><span class="muted">Not present</span></td>
+              <td>Missing; sensitive browser features are not explicitly restricted.</td>
+            </tr>
+            <tr>
+              <td><strong>Cross-Origin-Opener-Policy</strong></td>
+              <td><span class="badge" style="background:#0369a1">Informational</span></td>
+              <td><span class="badge" style="background:#0284c7">Informational</span></td>
+              <td class="wrap-cell"><span class="muted">Not present</span></td>
+              <td>Not set (optional hardening; verify OAuth/popup flows before enabling).</td>
+            </tr>
+            <tr>
+              <td><strong>Cross-Origin-Resource-Policy</strong></td>
+              <td><span class="badge" style="background:#0369a1">Informational</span></td>
+              <td><span class="badge" style="background:#0284c7">Informational</span></td>
+              <td class="wrap-cell"><span class="muted">Not present</span></td>
+              <td>Not set (optional defense-in-depth against cross-origin reads).</td>
+            </tr>
+            <tr>
+              <td><strong>Cross-Origin-Embedder-Policy</strong></td>
+              <td><span class="badge" style="background:#0369a1">Informational</span></td>
+              <td><span class="badge" style="background:#0284c7">Informational</span></td>
+              <td class="wrap-cell"><span class="muted">Not present</span></td>
+              <td>Not set (optional; only required for cross-origin isolation such as SharedArrayBuffer).</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cookie Security Assessment</h2>
+      
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cookie Name</th><th>Value</th><th>Secure</th><th>HttpOnly</th>
+                <th>SameSite</th><th>Domain / Path</th><th>Status</th><th>Notes / Issues</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td><strong>sessionid</strong> <span class="pill">sensitive</span></td>
+                  <td><code>[REDACTED]</code></td>
+                  <td><strong class="text-bad">No</strong></td>
+                  <td>Yes</td>
+                  <td>Lax</td>
+                  <td>host-only / /</td>
+                  <td><span class="badge" style="background:#b45309">Weak</span></td>
+                  <td>Missing Secure flag</td>
+                </tr>
+                <tr>
+                  <td><strong>prefs</strong></td>
+                  <td><code>[REDACTED]</code></td>
+                  <td><strong class="text-bad">No</strong></td>
+                  <td>No</td>
+                  <td>(unset)</td>
+                  <td>.local.test / /</td>
+                  <td><span class="badge" style="background:#b45309">Weak</span></td>
+                  <td>Missing Secure flag; Missing HttpOnly flag; Missing SameSite attribute; Broad Domain scope &#x27;.local.test&#x27; (shared with subdomains)</td>
+                </tr></tbody>
+          </table>
+        </div>
+        <p class="muted small">All cookie values are discarded during parsing and shown as <code>[REDACTED]</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>TLS Certificate Assessment</h2>
+      <p class="muted">TLS inspection is not applicable because the target did not use HTTPS.</p>
+    </section>
+
+    <section class="card">
+      <h2>Redirect &amp; HTTPS Enforcement</h2>
+      
+        <div class="meta-grid">
+          <div class="meta-item"><span class="label">Redirect Count</span><span>1</span></div>
+          <div class="meta-item"><span class="label">HTTP → HTTPS</span><span>Not enforced (remained on plaintext HTTP)</span></div>
+          <div class="meta-item"><span class="label">Loop Detected</span><span>No</span></div>
+          <div class="meta-item"><span class="label">SSRF / Unsafe Blocked</span><span>No</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Step</th><th>Status</th><th>URL</th><th>Location / Note</th></tr></thead>
+            <tbody><tr><td>1</td><td><code>301</code></td><td class="wrap-cell">http://127.0.0.1:57489/</td><td class="wrap-cell">/app</td></tr><tr><td>2</td><td><code>200</code></td><td class="wrap-cell">http://127.0.0.1:57489/app</td><td class="wrap-cell">—</td></tr></tbody>
+          </table>
+        </div>
+    </section>
+
+    <section class="card">
+      <h2>Detailed Findings &amp; Remediation Guidance</h2>
+      <div class="sev-group"><h3 style="border-left:4px solid #dc2626;padding-left:10px;">High (2)</h3>
+                <details class="finding-card" open>
+                  <summary>
+                    <span class="badge" style="background:#dc2626">High</span>
+                    <span class="finding-id">RED-008</span>
+                    <span class="finding-title">HTTPS Not Enforced on HTTP Endpoint</span>
+                    <span class="finding-comp">HTTP-to-HTTPS Redirect</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> TLS &amp; HTTPS Enforcement </div>
+                      <div><strong>Observed:</strong> <code>Final URL remained plaintext HTTP: http://127.0.0.1:57489/app</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Traffic served over unencrypted HTTP can be intercepted, modified, or downgraded by network attackers, exposing credentials, cookies, and sensitive content.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Serve the site exclusively over HTTPS with a valid TLS certificate and configure port 80 to respond with a 301/308 redirect to HTTPS.</p>
+                  </div>
+                </details>
+                <details class="finding-card" open>
+                  <summary>
+                    <span class="badge" style="background:#dc2626">High</span>
+                    <span class="finding-id">CK-SEC-001</span>
+                    <span class="finding-title">Cookie &#x27;sessionid&#x27; Missing Secure Attribute</span>
+                    <span class="finding-comp">Cookie: sessionid</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> Cookie Security </div>
+                      <div><strong>Observed:</strong> <code>value=[REDACTED]; Secure=False (HTTPS=False)</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Without the Secure flag, browsers may transmit this cookie over unencrypted HTTP connections, enabling session hijacking or credential exposure via network interception.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Add the &#x27;Secure&#x27; attribute and serve the site over HTTPS.</p>
+                  </div>
+                </details></div>
+<div class="sev-group"><h3 style="border-left:4px solid #d97706;padding-left:10px;">Medium (2)</h3>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#d97706">Medium</span>
+                    <span class="finding-id">HDR-CSP-006</span>
+                    <span class="finding-title">CSP Allows &#x27;unsafe-inline&#x27; Scripts Without Nonce or Hash</span>
+                    <span class="finding-comp">Content-Security-Policy</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> HTTP Security Headers </div>
+                      <div><strong>Observed:</strong> <code>script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Permitting arbitrary inline scripts significantly weakens CSP&#x27;s ability to stop Cross-Site Scripting (XSS) attacks.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Remove &#x27;unsafe-inline&#x27; and move inline scripts to external files or protect them with cryptographic nonces/hashes.</p>
+                  </div>
+                </details>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#d97706">Medium</span>
+                    <span class="finding-id">CK-SEC-001</span>
+                    <span class="finding-title">Cookie &#x27;prefs&#x27; Missing Secure Attribute</span>
+                    <span class="finding-comp">Cookie: prefs</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> Cookie Security </div>
+                      <div><strong>Observed:</strong> <code>value=[REDACTED]; Secure=False (HTTPS=False)</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Without the Secure flag, browsers may transmit this cookie over unencrypted HTTP connections, enabling session hijacking or credential exposure via network interception.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Add the &#x27;Secure&#x27; attribute and serve the site over HTTPS.</p>
+                  </div>
+                </details></div>
+<div class="sev-group"><h3 style="border-left:4px solid #2563eb;padding-left:10px;">Low (4)</h3>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#2563eb">Low</span>
+                    <span class="finding-id">HDR-CSP-009</span>
+                    <span class="finding-title">CSP Missing object-src Directive</span>
+                    <span class="finding-comp">Content-Security-Policy</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> HTTP Security Headers </div>
+                      <div><strong>Observed:</strong> <code>No object-src or default-src fallback</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Without object-src &#x27;none&#x27;, legacy plugin/object elements are not explicitly restricted.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Add &quot;object-src &#x27;none&#x27;&quot; to the CSP policy.</p>
+                  </div>
+                </details>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#2563eb">Low</span>
+                    <span class="finding-id">HDR-PERM-001</span>
+                    <span class="finding-title">Missing Permissions-Policy Header</span>
+                    <span class="finding-comp">Permissions-Policy</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> HTTP Security Headers </div>
+                      <div><strong>Observed:</strong> <code>Header not present</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Without Permissions-Policy, embedded third-party frames may request sensitive browser APIs (camera, microphone, geolocation, payment) unless otherwise restricted.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Add a minimal Permissions-Policy disabling unused APIs, e.g. &#x27;Permissions-Policy: camera=(), microphone=(), geolocation=()&#x27;.</p>
+                  </div>
+                </details>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#2563eb">Low</span>
+                    <span class="finding-id">CK-HTTP-001</span>
+                    <span class="finding-title">Cookie &#x27;prefs&#x27; Missing HttpOnly Attribute</span>
+                    <span class="finding-comp">Cookie: prefs</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> Cookie Security </div>
+                      <div><strong>Observed:</strong> <code>value=[REDACTED]; HttpOnly=False</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Without HttpOnly, client-side JavaScript can read this cookie via document.cookie, increasing session-theft impact if an XSS vulnerability occurs.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Add the &#x27;HttpOnly&#x27; attribute unless client-side scripts legitimately need to read this cookie.</p>
+                  </div>
+                </details>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#2563eb">Low</span>
+                    <span class="finding-id">CK-SS-001</span>
+                    <span class="finding-title">Cookie &#x27;prefs&#x27; Missing SameSite Attribute</span>
+                    <span class="finding-comp">Cookie: prefs</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> Cookie Security </div>
+                      <div><strong>Observed:</strong> <code>value=[REDACTED]; SameSite=(unset)</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Modern browsers default unset SameSite cookies to &#x27;Lax&#x27;, which mitigates many CSRF vectors. However, older browsers default to unrestricted cross-site transmission.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Explicitly set &#x27;SameSite=Lax&#x27; or &#x27;SameSite=Strict&#x27;.</p>
+                  </div>
+                </details></div>
+<div class="sev-group"><h3 style="border-left:4px solid #0284c7;padding-left:10px;">Informational (7)</h3>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#0284c7">Informational</span>
+                    <span class="finding-id">HDR-CSP-010</span>
+                    <span class="finding-title">CSP Missing base-uri Directive</span>
+                    <span class="finding-comp">Content-Security-Policy</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> HTTP Security Headers </div>
+                      <div><strong>Observed:</strong> <code>base-uri directive absent</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Without base-uri restriction, HTML injection may allow a &lt;base&gt; tag to hijack relative script/link URLs.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Add &quot;base-uri &#x27;self&#x27;&quot; or &quot;base-uri &#x27;none&#x27;&quot; to CSP.</p>
+                  </div>
+                </details>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#0284c7">Informational</span>
+                    <span class="finding-id">HDR-CSP-011</span>
+                    <span class="finding-title">CSP Missing frame-ancestors Directive</span>
+                    <span class="finding-comp">Content-Security-Policy</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> HTTP Security Headers </div>
+                      <div><strong>Observed:</strong> <code>frame-ancestors directive absent</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> frame-ancestors is the modern replacement for X-Frame-Options to defend against clickjacking attacks.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Add &quot;frame-ancestors &#x27;none&#x27;&quot; or &quot;frame-ancestors &#x27;self&#x27;&quot;.</p>
+                  </div>
+                </details>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#0284c7">Informational</span>
+                    <span class="finding-id">HDR-COOP-001</span>
+                    <span class="finding-title">Cross-Origin-Opener-Policy (COOP) Not Set</span>
+                    <span class="finding-comp">Cross-Origin-Opener-Policy</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> HTTP Security Headers </div>
+                      <div><strong>Observed:</strong> <code>Header not present</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> COOP isolates top-level browsing contexts against cross-window side-channel attacks (e.g. Spectre). It is recommended for high-security HTML apps, though not mandatory for all sites.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Consider &#x27;Cross-Origin-Opener-Policy: same-origin&#x27; or &#x27;same-origin-allow-popups&#x27; after testing popup/OAuth workflows.</p>
+                  </div>
+                </details>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#0284c7">Informational</span>
+                    <span class="finding-id">HDR-CORP-001</span>
+                    <span class="finding-title">Cross-Origin-Resource-Policy (CORP) Not Set</span>
+                    <span class="finding-comp">Cross-Origin-Resource-Policy</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> HTTP Security Headers </div>
+                      <div><strong>Observed:</strong> <code>Header not present</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> CORP helps mitigate speculative side-channel leaks by preventing other origins from loading resources as subresources.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Apply &#x27;same-origin&#x27; or &#x27;same-site&#x27; on sensitive endpoints; use &#x27;cross-origin&#x27; only on resources meant for public embedding.</p>
+                  </div>
+                </details>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#0284c7">Informational</span>
+                    <span class="finding-id">HDR-COEP-001</span>
+                    <span class="finding-title">Cross-Origin-Embedder-Policy (COEP) Not Set</span>
+                    <span class="finding-comp">Cross-Origin-Embedder-Policy</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> HTTP Security Headers </div>
+                      <div><strong>Observed:</strong> <code>Header not present</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Missing COEP prevents full cross-origin isolation; however, enabling it without verifying third-party resources breaks embeds.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Deploy COEP (&#x27;require-corp&#x27; or &#x27;credentialless&#x27;) only after confirming all external resources opt in with CORS or CORP.</p>
+                  </div>
+                </details>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#0284c7">Informational</span>
+                    <span class="finding-id">CK-SCP-002</span>
+                    <span class="finding-title">Sensitive Cookie &#x27;sessionid&#x27; Scoped to Root Path &#x27;/&#x27;</span>
+                    <span class="finding-comp">Cookie: sessionid</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> Cookie Security </div>
+                      <div><strong>Observed:</strong> <code>Path=/</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Root-path scoping sends the cookie to every endpoint on the host. This is often normal for site-wide sessions, though narrower paths reduce exposure when multiple apps share a domain.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Restrict Path to the specific application prefix if feasible.</p>
+                  </div>
+                </details>
+                <details class="finding-card" >
+                  <summary>
+                    <span class="badge" style="background:#0284c7">Informational</span>
+                    <span class="finding-id">CK-SCP-001</span>
+                    <span class="finding-title">Cookie &#x27;prefs&#x27; Uses Broad Domain Scope</span>
+                    <span class="finding-comp">Cookie: prefs</span>
+                  </summary>
+                  <div class="finding-body">
+                    <div class="finding-grid">
+                      <div><strong>Category:</strong> Cookie Security </div>
+                      <div><strong>Observed:</strong> <code>Domain=.local.test</code></div>
+                    </div>
+                    <p><strong>Security Implication:</strong> Explicitly setting Domain shares this cookie across subdomains, allowing a compromised sibling subdomain to read or overwrite it.</p>
+                    <p class="remediation"><strong>Recommended Remediation:</strong> Omit the Domain attribute to create a host-only cookie unless cross-subdomain sharing is required.</p>
+                  </div>
+                </details></div>
+    </section>
+
+    <section class="card">
+      <h2>Score Calculation Breakdown</h2>
+      <p class="muted small">Starts at 100 points. Deductions per severity: Critical=25, High=15, Medium=8, Low=3, Informational=0. Related findings sharing a dedup_key are counted only once at the highest severity. Category penalty caps: TLS &amp; HTTPS Enforcement=35, HTTP Security Headers=35, Cookie Security=20, Redirects &amp; Transport=10.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Finding</th><th>Severity</th><th>Category</th><th>Applied</th><th>Notes</th></tr></thead>
+          <tbody><tr><td><code>CK-SEC-001</code></td><td>Cookie &#x27;sessionid&#x27; Missing Secure Attribute</td><td>High</td><td>Cookie Security</td><td>-15</td><td>-15 pts (High)</td></tr><tr><td><code>RED-008</code></td><td>HTTPS Not Enforced on HTTP Endpoint</td><td>High</td><td>TLS &amp; HTTPS Enforcement</td><td>-15</td><td>-15 pts (High)</td></tr><tr><td><code>CK-SEC-001</code></td><td>Cookie &#x27;prefs&#x27; Missing Secure Attribute</td><td>Medium</td><td>Cookie Security</td><td>-5</td><td>-8 raw pts capped to -5 pts (category &#x27;Cookie Security&#x27; cap=20).</td></tr><tr><td><code>HDR-CSP-006</code></td><td>CSP Allows &#x27;unsafe-inline&#x27; Scripts Without Nonce or Hash</td><td>Medium</td><td>HTTP Security Headers</td><td>-8</td><td>-8 pts (Medium)</td></tr><tr><td><code>CK-HTTP-001</code></td><td>Cookie &#x27;prefs&#x27; Missing HttpOnly Attribute</td><td>Low</td><td>Cookie Security</td><td>-0</td><td>-3 raw pts capped to -0 pts (category &#x27;Cookie Security&#x27; cap=20).</td></tr><tr><td><code>CK-SS-001</code></td><td>Cookie &#x27;prefs&#x27; Missing SameSite Attribute</td><td>Low</td><td>Cookie Security</td><td>-0</td><td>-3 raw pts capped to -0 pts (category &#x27;Cookie Security&#x27; cap=20).</td></tr><tr><td><code>HDR-CSP-009</code></td><td>CSP Missing object-src Directive</td><td>Low</td><td>HTTP Security Headers</td><td>-3</td><td>-3 pts (Low)</td></tr><tr><td><code>HDR-PERM-001</code></td><td>Missing Permissions-Policy Header</td><td>Low</td><td>HTTP Security Headers</td><td>-3</td><td>-3 pts (Low)</td></tr><tr><td><code>CK-SCP-001</code></td><td>Cookie &#x27;prefs&#x27; Uses Broad Domain Scope</td><td>Informational</td><td>Cookie Security</td><td>-0</td><td>Informational findings do not deduct points.</td></tr><tr><td><code>CK-SCP-002</code></td><td>Sensitive Cookie &#x27;sessionid&#x27; Scoped to Root Path &#x27;/&#x27;</td><td>Informational</td><td>Cookie Security</td><td>-0</td><td>Informational findings do not deduct points.</td></tr><tr><td><code>HDR-COEP-001</code></td><td>Cross-Origin-Embedder-Policy (COEP) Not Set</td><td>Informational</td><td>HTTP Security Headers</td><td>-0</td><td>Informational findings do not deduct points.</td></tr><tr><td><code>HDR-COOP-001</code></td><td>Cross-Origin-Opener-Policy (COOP) Not Set</td><td>Informational</td><td>HTTP Security Headers</td><td>-0</td><td>Informational findings do not deduct points.</td></tr><tr><td><code>HDR-CORP-001</code></td><td>Cross-Origin-Resource-Policy (CORP) Not Set</td><td>Informational</td><td>HTTP Security Headers</td><td>-0</td><td>Informational findings do not deduct points.</td></tr><tr><td><code>HDR-CSP-010</code></td><td>CSP Missing base-uri Directive</td><td>Informational</td><td>HTTP Security Headers</td><td>-0</td><td>Informational findings do not deduct points.</td></tr><tr><td><code>HDR-CSP-011</code></td><td>CSP Missing frame-ancestors Directive</td><td>Informational</td><td>HTTP Security Headers</td><td>-0</td><td>Informational findings do not deduct points.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Generated by HTTP Security Header &amp; TLS Configuration Auditor v1.0.0 &bull;
+      Passive security configuration assessment only &bull; Not a guarantee of security.
+    </footer>
+  </div>
+</body>
+</html>
